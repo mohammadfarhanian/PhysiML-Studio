@@ -1,0 +1,10 @@
+{
+  "cement_kg_m3": 320.0,
+  "slag_kg_m3": 0.0,
+  "fly_ash_kg_m3": 0.0,
+  "water_kg_m3": 180.0,
+  "superplasticizer_kg_m3": 4.0,
+  "coarse_aggregate_kg_m3": 1040.0,
+  "fine_aggregate_kg_m3": 780.0,
+  "age_days": 28.0
+}
