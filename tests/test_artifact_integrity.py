@@ -2,12 +2,13 @@
 
 import io
 import json
-from pathlib import Path
 
 import joblib
 import pandas as pd
 import pytest
+from payload_fixtures import fixture_metadata
 from sklearn.dummy import DummyRegressor
+from test_features import VALID
 
 from physiml.artifacts import (
     MODEL_PATH,
@@ -22,7 +23,6 @@ from physiml.artifacts import (
 from physiml.features import features
 from physiml.predictor import StrengthPredictor
 from physiml.uncertainty import train_bounds
-from test_features import VALID
 
 
 @pytest.fixture
@@ -40,7 +40,7 @@ def artifact(tmp_path):
         "q_mpa": 5.0,
         "bounds": train_bounds(frame),
         "version": "test-only",
-        "metadata": {},
+        "metadata": fixture_metadata(True),
     }
 
     path = tmp_path / "trusted-test.joblib"
@@ -53,9 +53,7 @@ def artifact(tmp_path):
     "expected",
     [None, "", "invalid", "0" * 64, "z" * 64],
 )
-def test_unverified_artifact_never_deserialized(
-    artifact, monkeypatch, expected
-):
+def test_unverified_artifact_never_deserialized(artifact, monkeypatch, expected):
     path, _ = artifact
 
     def forbidden(*args, **kwargs):
@@ -73,9 +71,7 @@ def test_unverified_artifact_never_deserialized(
 def test_valid_checksum_preserves_prediction(artifact):
     path, digest = artifact
 
-    predictor = StrengthPredictor.load(
-        path, expected_sha256=digest
-    )
+    predictor = StrengthPredictor.load(path, expected_sha256=digest)
 
     result = predictor.predict(VALID)
 
@@ -84,9 +80,7 @@ def test_valid_checksum_preserves_prediction(artifact):
     assert result["interval_upper_mpa"] == 30.0
 
 
-def test_deserializes_exact_verified_bytes(
-    artifact, monkeypatch
-):
+def test_deserializes_exact_verified_bytes(artifact, monkeypatch):
     path, digest = artifact
     original = path.read_bytes()
     real_load = joblib.load
@@ -100,18 +94,11 @@ def test_deserializes_exact_verified_bytes(
 
         return real_load(source, *args, **kwargs)
 
-    monkeypatch.setattr(
-        joblib, "load", replace_before_loading
-    )
+    monkeypatch.setattr(joblib, "load", replace_before_loading)
 
-    predictor = StrengthPredictor.load(
-        path, expected_sha256=digest
-    )
+    predictor = StrengthPredictor.load(path, expected_sha256=digest)
 
-    assert (
-        predictor.predict(VALID)["predicted_strength_mpa"]
-        == 25.0
-    )
+    assert predictor.predict(VALID)["predicted_strength_mpa"] == 25.0
 
 
 def test_missing_artifact_refused(tmp_path):
@@ -140,11 +127,14 @@ def test_custom_model_requires_explicit_checksum(tmp_path):
     with pytest.raises(ArtifactError, match="Custom model"):
         expected_model_sha256(path, root=tmp_path)
 
-    assert expected_model_sha256(
-        path,
-        root=tmp_path,
-        explicit="a" * 64,
-    ) == "a" * 64
+    assert (
+        expected_model_sha256(
+            path,
+            root=tmp_path,
+            explicit="a" * 64,
+        )
+        == "a" * 64
+    )
 
 
 @pytest.fixture
@@ -154,24 +144,23 @@ def local_run(tmp_path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(name.encode())
 
-    record_training_manifest(
-        tmp_path, {"test_only": True}
-    )
+    record_training_manifest(tmp_path, {"test_only": True})
 
     return tmp_path
 
 
 def test_training_manifest_binds_artifacts(local_run):
-    expected = sha256_bytes(
-        (local_run / MODEL_PATH).read_bytes()
-    )
+    expected = sha256_bytes((local_run / MODEL_PATH).read_bytes())
 
     assert verify_experiment_files(local_run) == expected
 
-    assert expected_model_sha256(
-        local_run / MODEL_PATH,
-        root=local_run,
-    ) == expected
+    assert (
+        expected_model_sha256(
+            local_run / MODEL_PATH,
+            root=local_run,
+        )
+        == expected
+    )
 
 
 @pytest.mark.parametrize(
@@ -186,9 +175,7 @@ def test_training_manifest_binds_artifacts(local_run):
     ],
 )
 def test_mixed_experiment_files_refused(local_run, name):
-    (local_run / name).write_bytes(
-        b"artifact from a different run"
-    )
+    (local_run / name).write_bytes(b"artifact from a different run")
 
     with pytest.raises(
         ArtifactError,

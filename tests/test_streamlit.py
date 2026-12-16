@@ -1,15 +1,17 @@
 """Permanent no-network Streamlit AppTest scenarios with a TEST-ONLY model."""
+
 import hashlib
 from pathlib import Path
 
 import joblib
 import pandas as pd
 import pytest
+from payload_fixtures import fixture_metadata
 from sklearn.dummy import DummyRegressor
+from test_features import VALID
 
 from physiml.features import features
 from physiml.uncertainty import train_bounds
-from test_features import VALID
 
 streamlit_testing = pytest.importorskip("streamlit.testing.v1")
 AppTest = streamlit_testing.AppTest
@@ -23,14 +25,20 @@ def launch_app(tmp_path, monkeypatch):
     models.mkdir()
     frame = pd.DataFrame([VALID, {**VALID, "age_days": 90.0}])
     fitted = DummyRegressor(strategy="mean").fit(features(frame, augmented=True), [21.0, 29.0])
-    joblib.dump({"model": fitted, "augmented": True, "q_mpa": 5.0,
-                 "bounds": train_bounds(frame), "version": "test-only", "metadata": {}},
-                models / "strength.joblib")
+    joblib.dump(
+        {
+            "model": fitted,
+            "augmented": True,
+            "q_mpa": 5.0,
+            "bounds": train_bounds(frame),
+            "version": "test-only",
+            "metadata": fixture_metadata(True),
+        },
+        models / "strength.joblib",
+    )
     monkeypatch.chdir(tmp_path)
     artifact = models / "strength.joblib"
-    monkeypatch.setenv(
-        "PHYSIML_MODEL_PATH", str(artifact)
-    )
+    monkeypatch.setenv("PHYSIML_MODEL_PATH", str(artifact))
     monkeypatch.setenv(
         "PHYSIML_MODEL_SHA256",
         hashlib.sha256(artifact.read_bytes()).hexdigest(),
