@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from sklearn.inspection import permutation_importance
 
+from physiml.artifacts import record_training_manifest
 from physiml.data import assert_split_disjoint, formulation_keys, load_prepared, store_json
 from physiml.features import TARGET, features
 from physiml.modeling import compare_models, estimator, folds_for
@@ -98,6 +99,8 @@ def main() -> None:
         fig.write_html(root / "reports/feature_importance.html", include_plotlyjs="cdn")
     except ImportError:
         pass
+    record_training_manifest(root, payload["metadata"])
+    print("Local training provenance manifest created")
     print(f"Selected {name} (augmented={augmented}), fit groups={group.nunique()}; ")
     print(f"Calibration groups={n_groups}, interval half-width={q:.3f} MPa (empirical, research only)")
     print("Holdout untouched; next: uv run python scripts/evaluate.py --split holdout")

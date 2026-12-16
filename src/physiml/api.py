@@ -10,6 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from physiml.artifacts import expected_model_sha256
 from physiml.features import InputError
 from physiml.predictor import StrengthPredictor
 
@@ -45,14 +46,28 @@ class Mix(BaseModel):
 
 
 @lru_cache(maxsize=4)
-def load_predictor(path: str) -> StrengthPredictor:
-    return StrengthPredictor.load(Path(path))
+def load_predictor(
+    path: str,
+    checksum: str,
+) -> StrengthPredictor:
+    return StrengthPredictor.load(
+        Path(path), expected_sha256=checksum
+    )
+
+
+def configured_predictor(path: str) -> StrengthPredictor:
+    checksum = expected_model_sha256(
+        Path(path),
+        root=Path.cwd(),
+        explicit=os.getenv("PHYSIML_MODEL_SHA256"),
+    )
+    return load_predictor(path, checksum)
 
 
 def get_predictor() -> StrengthPredictor:
     path = os.getenv("PHYSIML_MODEL_PATH", "models/strength.joblib")
     try:
-        return load_predictor(path)
+        return configured_predictor(path)
     except (OSError, ValueError, EOFError) as exc:
         raise HTTPException(status_code=503, detail=f"Model unavailable: {type(exc).__name__}") from exc
 
@@ -61,7 +76,7 @@ def get_predictor() -> StrengthPredictor:
 def health() -> dict:
     path = os.getenv("PHYSIML_MODEL_PATH", "models/strength.joblib")
     try:
-        predictor = load_predictor(path)
+        predictor = configured_predictor(path)
     except (OSError, ValueError, EOFError):
         return {"status": "not_ready", "model_ready": False}
     return {"status": "ready", "model_ready": True, "version": predictor.payload["version"]}

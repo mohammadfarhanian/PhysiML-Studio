@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from physiml.artifacts import verify_experiment_files
 from physiml.data import (assert_split_disjoint, formulation_keys, load_prepared,
                           random_reference_split, store_json)
 from physiml.features import TARGET, features
@@ -33,7 +34,11 @@ def main() -> None:
     assert_split_disjoint(source, parts)
     fit = source.iloc[parts["fit"]].reset_index(drop=True)
     test = source.iloc[parts["holdout"]].reset_index(drop=True)
-    predictor = StrengthPredictor.load(Path("models/strength.joblib"))
+    expected = verify_experiment_files(Path.cwd())
+    predictor = StrengthPredictor.load(
+        Path("models/strength.joblib"),
+        expected_sha256=expected,
+    )
     payload = predictor.payload
     if payload["metadata"]["source_workbook_sha256"] != manifest["source_workbook_sha256"]:
         raise ValueError("Model source hash mismatch; refusing held-out evaluation")

@@ -13,6 +13,7 @@ PREPARATION_OUTPUTS = (
 
 TRAINING_OUTPUTS = (
     "models/strength.joblib",
+    "reports/model_manifest.json",
     "reports/dev_metrics.json",
     "reports/ablation.csv",
     "reports/interval_report.json",

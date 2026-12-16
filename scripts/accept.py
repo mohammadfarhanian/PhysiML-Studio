@@ -14,6 +14,7 @@ from pathlib import Path
 import importlib.metadata as md
 import numpy as np
 
+from physiml.artifacts import verify_experiment_files
 from physiml.data import (
     assert_split_disjoint,
     formulation_keys,
@@ -120,7 +121,11 @@ def main() -> None:
                "groups": int(formulation_keys(prepared.iloc[indices]).nunique())}
         for part, indices in manifest["indices"].items()
     }
-    predictor = StrengthPredictor.load(Path("models/strength.joblib"))
+    expected = verify_experiment_files(Path.cwd())
+    predictor = StrengthPredictor.load(
+        Path("models/strength.joblib"),
+        expected_sha256=expected,
+    )
     verify_metadata(manifest, source_audit, read("group_audit.json"),
                     read("dev_metrics.json"), read("interval_report.json"),
                     read("applicability.json"), read("holdout_metrics.json"),

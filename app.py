@@ -1,9 +1,11 @@
 """One-page Streamlit research demo; reuses artifact and predictor validation."""
+import os
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
+from physiml.artifacts import expected_model_sha256
 from physiml.features import InputError
 from physiml.predictor import RESEARCH_ONLY, StrengthPredictor
 
@@ -13,9 +15,19 @@ st.warning(RESEARCH_ONLY)
 st.caption("Inputs: ingredients in kilograms per cubic metre of mixture (kg/m³); curing age in days. Output: MPa. This is not physics simulation.")
 
 try:
-    predictor = StrengthPredictor.load(Path("models/strength.joblib"))
+    model_path = Path(os.getenv(
+        "PHYSIML_MODEL_PATH", "models/strength.joblib"
+    ))
+    checksum = expected_model_sha256(
+        model_path,
+        root=Path.cwd(),
+        explicit=os.getenv("PHYSIML_MODEL_SHA256"),
+    )
+    predictor = StrengthPredictor.load(
+        model_path, expected_sha256=checksum
+    )
 except (OSError, ValueError, EOFError):
-    st.error("No local trained artifact available. Run prepare.py and train.py first.")
+    st.error("Verified model unavailable. Check the trusted local artifact and its manifest.")
     st.stop()
 
 with st.form("mix"):

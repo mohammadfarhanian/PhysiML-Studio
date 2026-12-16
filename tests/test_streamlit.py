@@ -1,4 +1,5 @@
 """Permanent no-network Streamlit AppTest scenarios with a TEST-ONLY model."""
+import hashlib
 from pathlib import Path
 
 import joblib
@@ -26,6 +27,14 @@ def launch_app(tmp_path, monkeypatch):
                  "bounds": train_bounds(frame), "version": "test-only", "metadata": {}},
                 models / "strength.joblib")
     monkeypatch.chdir(tmp_path)
+    artifact = models / "strength.joblib"
+    monkeypatch.setenv(
+        "PHYSIML_MODEL_PATH", str(artifact)
+    )
+    monkeypatch.setenv(
+        "PHYSIML_MODEL_SHA256",
+        hashlib.sha256(artifact.read_bytes()).hexdigest(),
+    )
 
     def run():
         app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
