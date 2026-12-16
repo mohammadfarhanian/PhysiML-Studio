@@ -38,24 +38,22 @@ def snapshot(root: Path, name: str) -> Path:
         raise ValueError("Snapshot directories cannot be symlinks")
 
     reports = root / "reports"
-
-    missing = [
-        name
-        for name in REQUIRED
-        if not (reports / name).is_file()
-    ]
-
-    if missing:
-        raise FileNotFoundError(
-            "Cannot snapshot missing evidence: "
-            + ", ".join(missing)
+    required = REQUIRED
+    if (reports / "model_manifest.json").exists():
+        required += (
+            "model_manifest.json",
+            "holdout_metrics.json.receipt.json",
+            "http_smoke.json.receipt.json",
+            "http_live.json.receipt.json",
         )
 
+    missing = [name for name in required if not (reports / name).is_file()]
+
+    if missing:
+        raise FileNotFoundError("Cannot snapshot missing evidence: " + ", ".join(missing))
+
     # Read all source files before creating the destination.
-    contents = {
-        name: (reports / name).read_bytes()
-        for name in REQUIRED
-    }
+    contents = {name: (reports / name).read_bytes() for name in required}
 
     destination.mkdir(parents=True, exist_ok=False)
 

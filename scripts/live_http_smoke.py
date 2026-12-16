@@ -1,4 +1,5 @@
 """Verify the real local TCP API, with diagnostic errors for non-JSON responses."""
+
 from __future__ import annotations
 
 import http.client
@@ -6,7 +7,10 @@ import json
 import os
 from pathlib import Path
 
-from physiml.data import store_json
+from physiml.artifacts import verify_experiment_files
+from physiml.experiment import require_fresh_outputs
+from physiml.predictor import StrengthPredictor
+from physiml.receipts import receipt_name, training_binding, write_bound_report
 
 
 def server_port() -> int:
@@ -51,6 +55,11 @@ def get_response(path: str, payload: dict | None = None) -> tuple[int, dict]:
 
 
 def main() -> None:
+    root = Path.cwd()
+    require_fresh_outputs(root, ("reports/http_live.json", receipt_name("http_live.json")))
+    expected = verify_experiment_files(root)
+    training_binding(root, expected)
+    predictor = StrengthPredictor.load(root / "models/strength.joblib", expected_sha256=expected)
     fixture = json.loads(Path("tests/fixtures/valid_mix.json").read_text())
     health_code, health = get_response("/health")
     valid_code, valid = get_response("/predict", fixture)
@@ -76,7 +85,9 @@ def main() -> None:
         "valid_response": valid,
         "invalid_binder_response": rejected,
     }
-    store_json(Path("reports/http_live.json"), report)
+    if valid != predictor.predict(fixture):
+        raise RuntimeError("TCP response does not match verified experiment model")
+    write_bound_report(root, "http_live.json", report, expected)
     print("Actual localhost TCP: /health=200, valid /predict=200, zero binder=422")
 
 

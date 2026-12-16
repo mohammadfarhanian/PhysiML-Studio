@@ -24,12 +24,15 @@ TRAINING_OUTPUTS = (
 
 EVALUATION_OUTPUTS = (
     "reports/holdout_metrics.json",
+    "reports/holdout_metrics.json.receipt.json",
     "reports/acceptance.md",
 )
 
 SERVING_OUTPUTS = (
     "reports/http_smoke.json",
     "reports/http_live.json",
+    "reports/http_smoke.json.receipt.json",
+    "reports/http_live.json.receipt.json",
 )
 
 
@@ -38,12 +41,7 @@ def require_fresh_outputs(
     paths: tuple[str, ...],
 ) -> None:
     """Refuse existing outputs before starting a mutating operation."""
-    existing = [
-        name
-        for name in paths
-        if (root / name).exists()
-        or (root / name).is_symlink()
-    ]
+    existing = [name for name in paths if (root / name).exists() or (root / name).is_symlink()]
 
     if existing:
         raise FileExistsError(

@@ -53,8 +53,17 @@ def read_source(source: bytes) -> tuple[pd.DataFrame, bytes]:
     if original.shape != (1030, 9):
         raise ValueError(f"Unexpected UCI workbook dimensions: {original.shape}")
     labels = [str(c).lower() for c in original.columns]
-    expected = ["cement", "blast furnace slag", "fly ash", "water", "superplasticizer",
-                "coarse aggregate", "fine aggregate", "age", "concrete compressive strength"]
+    expected = [
+        "cement",
+        "blast furnace slag",
+        "fly ash",
+        "water",
+        "superplasticizer",
+        "coarse aggregate",
+        "fine aggregate",
+        "age",
+        "concrete compressive strength",
+    ]
     for index, (actual, token) in enumerate(zip(labels, expected)):
         if token not in actual:
             raise ValueError(f"Unexpected workbook column #{index + 1}: {actual}")
@@ -84,12 +93,20 @@ def make_split(frame: pd.DataFrame, seed: int = SEED) -> dict[str, list[int]]:
     if group.nunique() < 20:
         raise ValueError("Too few exact formulation groups for the agreed group-held-out protocol")
     indices = np.arange(len(frame))
-    dev_cal_idx, holdout_idx = next(GroupShuffleSplit(
-        n_splits=1, test_size=0.2, random_state=seed,
-    ).split(indices, groups=group))
-    dev_rel, cal_rel = next(GroupShuffleSplit(
-        n_splits=1, test_size=0.25, random_state=seed + 1,
-    ).split(dev_cal_idx, groups=group.iloc[dev_cal_idx]))
+    dev_cal_idx, holdout_idx = next(
+        GroupShuffleSplit(
+            n_splits=1,
+            test_size=0.2,
+            random_state=seed,
+        ).split(indices, groups=group)
+    )
+    dev_rel, cal_rel = next(
+        GroupShuffleSplit(
+            n_splits=1,
+            test_size=0.25,
+            random_state=seed + 1,
+        ).split(dev_cal_idx, groups=group.iloc[dev_cal_idx])
+    )
     split = {
         "fit": sorted(map(int, dev_cal_idx[dev_rel])),
         "calibration": sorted(map(int, dev_cal_idx[cal_rel])),
@@ -113,13 +130,14 @@ def assert_split_disjoint(frame: pd.DataFrame, split: dict[str, list[int]]) -> N
     if sorted(indices) != list(range(len(frame))):
         raise ValueError("Split indices must partition the full source without duplication")
     subsets = {name: set(keys.iloc[positions]) for name, positions in split.items()}
-    for left, right in (("fit", "calibration"), ("fit", "holdout"),
-                        ("calibration", "holdout")):
+    for left, right in (("fit", "calibration"), ("fit", "holdout"), ("calibration", "holdout")):
         if subsets[left] & subsets[right]:
             raise ValueError(f"Formulation-group leakage: {left} and {right}")
 
 
-def random_reference_split(n: int, test_fraction: float, seed: int = SEED) -> tuple[np.ndarray, np.ndarray]:
+def random_reference_split(
+    n: int, test_fraction: float, seed: int = SEED
+) -> tuple[np.ndarray, np.ndarray]:
     return train_test_split(np.arange(n), test_size=test_fraction, random_state=seed)
 
 
@@ -129,11 +147,19 @@ def source_audit(frame: pd.DataFrame, workbook: bytes, archive: bytes) -> dict:
     repeated = counts[counts > 1]
     # Not a measure of data-source batch identity: only exact numeric formulation identity.
     return {
-        "source": DATASET_PAGE, "doi": DOI, "license_as_listed_by_uci": "CC BY 4.0",
+        "source": DATASET_PAGE,
+        "doi": DOI,
+        "license_as_listed_by_uci": "CC BY 4.0",
         "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
-        "archive_sha256": sha256(archive), "workbook_sha256": sha256(workbook),
-        "rows": len(frame), "columns": list(frame.columns),
-        "units": {**dict.fromkeys(INGREDIENTS, "kg/m^3"), "age_days": "days", "strength_mpa": "MPa"},
+        "archive_sha256": sha256(archive),
+        "workbook_sha256": sha256(workbook),
+        "rows": len(frame),
+        "columns": list(frame.columns),
+        "units": {
+            **dict.fromkeys(INGREDIENTS, "kg/m^3"),
+            "age_days": "days",
+            "strength_mpa": "MPa",
+        },
         "missing_values": int(frame.isna().sum().sum()),
         "identical_full_rows": int(frame.duplicated().sum()),
         "exact_formulation_groups": int(group.nunique()),
@@ -146,19 +172,25 @@ def source_audit(frame: pd.DataFrame, workbook: bytes, archive: bytes) -> dict:
 
 def store_json(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    content = json.dumps(data, indent=2, allow_nan=False) + "\n"
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(content)
 
 
 def load_prepared(path: Path = Path("data/prepared.csv")) -> pd.DataFrame:
     if not path.exists():
-        raise FileNotFoundError(f"Prepared UCI data missing: {path}. Run uv run python scripts/prepare.py")
+        raise FileNotFoundError(
+            f"Prepared UCI data missing: {path}. Run uv run python scripts/prepare.py"
+        )
     manifest_path = Path("reports/split_manifest.json")
     if not manifest_path.exists():
         raise FileNotFoundError("Frozen split manifest missing; run scripts/prepare.py")
     manifest = json.loads(manifest_path.read_text())
     prepared_bytes = path.read_bytes()
     if sha256(prepared_bytes) != manifest["prepared_csv_sha256"]:
-        raise ValueError("Prepared CSV differs from frozen source data; restore the matching experiment artifacts")
+        raise ValueError(
+            "Prepared CSV differs from frozen source data; restore the matching experiment artifacts"
+        )
     df = pd.read_csv(io.BytesIO(prepared_bytes), float_precision="round_trip")
     if list(df.columns) != [*RAW_COLUMNS, TARGET]:
         raise ValueError("Prepared table schema changed")

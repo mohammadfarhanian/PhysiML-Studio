@@ -17,8 +17,8 @@ from physiml.artifacts import (
     read_manifest,
     read_verified_bytes,
     run_hashes,
-    sha256_bytes,
 )
+from physiml.receipts import training_binding, verified_local_report
 from physiml.uncertainty import finite_real
 
 ABLATION_COLUMNS = (
@@ -30,18 +30,7 @@ ABLATION_COLUMNS = (
 
 
 def evaluation_binding(root: Path, model_sha256: str) -> dict:
-    """Identify the training manifest, model and split for a new evaluation."""
-    hashes = run_hashes(root)
-    if hashes[MODEL_PATH] != model_sha256:
-        raise ArtifactError("Evaluation model does not match training provenance")
-    path = root / RUN_MANIFEST
-    if not path.is_file():
-        raise ArtifactError("New evaluations require a local training manifest")
-    return {
-        "model_sha256": model_sha256,
-        "split_manifest_sha256": hashes["reports/split_manifest.json"],
-        "training_manifest_sha256": sha256_bytes(path.read_bytes()),
-    }
+    return training_binding(root, model_sha256)
 
 
 def report_bytes(root: Path, name: str, model_sha256: str) -> bytes:
@@ -65,11 +54,7 @@ def report_bytes(root: Path, name: str, model_sha256: str) -> bytes:
         raise ArtifactError("No matching scientific evidence for this model")
     if name == "ablation.csv":
         return read_verified_bytes(root / "reports" / name, hashes[f"reports/{name}"])
-    content = (root / "reports" / name).read_bytes()
-    data = json.loads(content)
-    if data.get("provenance") != evaluation_binding(root, model_sha256):
-        raise ArtifactError("Holdout report does not match model and training provenance")
-    return content
+    return verified_local_report(root, name, model_sha256)
 
 
 def development_table(root: Path, model_sha256: str) -> pd.DataFrame:

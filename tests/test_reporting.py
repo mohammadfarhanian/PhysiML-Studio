@@ -11,6 +11,7 @@ from physiml.artifacts import (
     record_training_manifest,
     sha256_bytes,
 )
+from physiml.receipts import write_bound_report
 from physiml.reporting import development_table, evaluation_binding, holdout_summary, report_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,18 +70,16 @@ def local_run(tmp_path):
 def test_local_holdout_must_bind_training_run(local_run):
     root, digest = local_run
     path = root / "reports/holdout_metrics.json"
-    path.write_text(json.dumps({"provenance": evaluation_binding(root, digest)}))
-    assert report_bytes(root, "holdout_metrics.json", digest) == path.read_bytes()
+    write_bound_report(root, path.name, {"provenance": evaluation_binding(root, digest)}, digest)
+    assert report_bytes(root, path.name, digest) == path.read_bytes()
     path.write_text(json.dumps({"provenance": {}}))
-    with pytest.raises(ArtifactError, match="provenance"):
-        report_bytes(root, "holdout_metrics.json", digest)
+    with pytest.raises(ArtifactError, match="checksum"):
+        report_bytes(root, path.name, digest)
 
 
 def test_local_changed_training_manifest_invalidates_holdout(local_run):
     root, digest = local_run
-    (root / "reports/holdout_metrics.json").write_text(
-        json.dumps({"provenance": evaluation_binding(root, digest)})
-    )
+    write_bound_report(root, "holdout_metrics.json", {}, digest)
     with (root / "reports/model_manifest.json").open("a") as stream:
         stream.write("\n")
     with pytest.raises(ArtifactError, match="provenance"):

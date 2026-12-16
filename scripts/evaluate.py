@@ -14,7 +14,6 @@ from physiml.data import (
     formulation_keys,
     load_prepared,
     random_reference_split,
-    store_json,
 )
 from physiml.experiment import (
     EVALUATION_OUTPUTS,
@@ -23,6 +22,7 @@ from physiml.experiment import (
 from physiml.features import TARGET, features
 from physiml.modeling import estimator, regression_metrics
 from physiml.predictor import StrengthPredictor
+from physiml.receipts import write_bound_report
 from physiml.reporting import evaluation_binding
 from physiml.uncertainty import applicability, interval_metrics
 
@@ -108,7 +108,7 @@ def main() -> None:
             "Never use predictions for structural certification or mix approval",
         ],
     }
-    store_json(output, report)
+    write_bound_report(Path.cwd(), output.name, report, expected)
     print(json.dumps(report, indent=2))
 
 
