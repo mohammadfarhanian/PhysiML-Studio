@@ -1,0 +1,33 @@
+{
+  "transport": "Actual localhost TCP HTTP; isolated port",
+  "port": 38135,
+  "health_status": 200,
+  "valid_status": 200,
+  "invalid_binder_status": 422,
+  "health": {
+    "status": "ready",
+    "model_ready": true,
+    "version": "0.1.0"
+  },
+  "valid_response": {
+    "predicted_strength_mpa": 29.438,
+    "interval_lower_mpa": 17.514,
+    "interval_upper_mpa": 41.361,
+    "interval_nominal_level": 0.9,
+    "applicability": "in_range",
+    "outside_training_bounds": [],
+    "model_version": "0.1.0",
+    "disclaimer": "Research estimate only. Not a certified concrete mix design, structural-safety assessment, or substitute for laboratory testing."
+  },
+  "invalid_binder_response": {
+    "detail": [
+      {
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, Binder must be greater than zero",
+        "type": "value_error"
+      }
+    ]
+  }
+}

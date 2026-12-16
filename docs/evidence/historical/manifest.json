@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "experiment_id": "physiml-uci-historical-2026-11-22",
+  "experiment_type": "original_owner_run",
+  "experiment_date": "2026-11-22",
+  "snapshot_created_at_utc": "2026-12-16T10:28:02.124702+00:00",
+  "original_recorded_git_revision": "UNCOMMITTED",
+  "audited_source_revision": "d541bc5c5a3cfff4089f66df6667a6a41434fce7",
+  "provenance_note": "The original acceptance report predates the initial Git commit. Artifact checksums were recorded retrospectively during evidence recovery and were not recorded at training time.",
+  "dataset": {
+    "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "doi": "10.24432/C5PK67",
+    "license_as_reported": "CC BY 4.0",
+    "workbook_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+    "rows": 1030,
+    "formulation_groups": 428
+  },
+  "protocol": {
+    "seed": 42,
+    "partition_counts": {
+      "fit": {
+        "rows": 605,
+        "groups": 256
+      },
+      "calibration": {
+        "rows": 242,
+        "groups": 86
+      },
+      "holdout": {
+        "rows": 183,
+        "groups": 86
+      }
+    },
+    "group_definition": "Exact 7-ingredient source numeric values; age excluded; no rounding",
+    "selected_model": "catboost",
+    "augmented_features": true,
+    "selection_metric": "lowest mean five-fold GroupKFold MAE on fit groups",
+    "calibration_method": "group maximum absolute residual; finite-sample 90% quantile",
+    "nominal_coverage": 0.9
+  },
+  "historical_acceptance_runtime": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "catboost": "1.2.10",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4"
+  },
+  "audited_source_dependency_hashes": {
+    "pyproject.toml": "9f4b9ea6b70e179851390b163d915f955a2790c2d78e40ce0aff8d53062c8719",
+    "uv.lock": "bedfa45bf82c34334565fdd0388bce343de7c0c86df288d17f67684e649ced7b"
+  },
+  "private_artifact_sha256": {
+    "data/raw/uci_concrete.zip": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+    "data/prepared.csv": "6d6dcf88e1b997ba7f3cc47b0a0cbc25e4faa0241c8bab7d863742194ce00a53",
+    "models/strength.joblib": "cf3220d869d7e19fb2e02daa8c37b09b0ff51f259b3ce5b426aecc877ab2a408"
+  },
+  "historical_report_sha256": {
+    "acceptance.md": "f7b32e9410812f0144f99c13b1a3e6990e3c22dea5e472585e60b0b5e8df4acb",
+    "ablation.csv": "364f72264bba6656de2fae4e8d5f120aea7ad281c180ac12810009571831a3a4",
+    "applicability.json": "aa1c9453fedb0b981f818591bd4962dfa94eb7cec25683c5120b577aeb9a1d9d",
+    "data_audit.json": "96b884da6eaac681b59dc64552108df1f004563055f6390eb5e8c87e292d4759",
+    "dev_metrics.json": "4232cca034fe03e728022b9865defb8c494e20c4a8fd5a0e038e506356b0befb",
+    "feature_checks.json": "d3b77e563fe93249ead961e286b7e434c3c91f824dc24476193f39618fb438fa",
+    "feature_importance.csv": "c759875eb5533989f6f5ddcd494c3f00de6c8558435ab400c6f72db9ae9be7d7",
+    "group_audit.json": "01d56029df7312985139a5122a82a11f48fda47e9e18167bba59960ce26ed2ad",
+    "holdout_metrics.json": "e0503c7ea2a028aee76b5d4fbf1fbef143bdfb06031c2078030bc98500161352",
+    "http_live.json": "6bebb98c65dccb1ff5668c4c2b1d9f8b150f7fa4c5cd737ccd639cb0eccac5d3",
+    "http_smoke.json": "676d21ddeea56cf3de3dc02c3730068c493eefc2c9c839449cf72047cdd19632",
+    "interval_report.json": "1cf3492a518e53bc5427f3c8203c9a4fc38c9b2d57fd5c21182d7285043923fc",
+    "source_ledger.json": "96b884da6eaac681b59dc64552108df1f004563055f6390eb5e8c87e292d4759",
+    "source_ledger.md": "153b6611c6abb755173a3128b2415f40aea6dd723e2f212c397780a7b29cea1f",
+    "split_manifest.json": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4"
+  },
+  "verification": {
+    "date": "2026-12-16",
+    "type": "owner-executed saved-model read-only replay",
+    "artifact_checksums_verified": 21,
+    "workbook_and_prepared_data_equal": true,
+    "frozen_split_reproduced": true,
+    "calibration_quantile_reproduced": true,
+    "holdout_metrics_reproduced": true,
+    "applicability_bounds_verified": true,
+    "historical_acceptance_verifier_passed": true,
+    "automated_tests_passed": 32,
+    "automated_test_warnings": 1,
+    "training_performed": false,
+    "new_independent_holdout": false,
+    "full_training_reproduction": false
+  }
+}
