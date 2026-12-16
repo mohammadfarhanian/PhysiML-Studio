@@ -64,7 +64,7 @@ def read_source(source: bytes) -> tuple[pd.DataFrame, bytes]:
         "age",
         "concrete compressive strength",
     ]
-    for index, (actual, token) in enumerate(zip(labels, expected)):
+    for index, (actual, token) in enumerate(zip(labels, expected, strict=True)):
         if token not in actual:
             raise ValueError(f"Unexpected workbook column #{index + 1}: {actual}")
     original.columns = [*RAW_COLUMNS, TARGET]

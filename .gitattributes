@@ -3,3 +3,7 @@ docs/evidence/historical/reports/** -text whitespace=blank-at-eol,blank-at-eof,s
 
 # Preserve existing trailing whitespace in the original acceptance report.
 docs/evidence/historical/reports/acceptance.md whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve exact bytes from the separate D1 reproduction.
+docs/evidence/reproduction-d1/reports/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/evidence/reproduction-d1/reports/acceptance.md whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

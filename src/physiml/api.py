@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -77,7 +78,7 @@ def ready() -> dict:
 
 
 @app.post("/predict")
-def predict(mix: Mix, predictor: StrengthPredictor = Depends(get_predictor)) -> dict:
+def predict(mix: Mix, predictor: Annotated[StrengthPredictor, Depends(get_predictor)]) -> dict:
     try:
         return predictor.predict(mix.model_dump())
     except InputError as exc:

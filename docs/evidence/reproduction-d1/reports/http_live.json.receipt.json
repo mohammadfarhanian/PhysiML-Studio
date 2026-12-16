@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "report": "http_live.json",
+  "report_sha256": "151716f987a4a6a562a69c0e86474fa039d95d7eb6a77fbffda7055a768dbe9b",
+  "provenance": {
+    "model_sha256": "20e28552097c9e45c14c89089037a2e9ed7c6fbba52db39c5f3082af8d669b35",
+    "split_manifest_sha256": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+    "training_manifest_sha256": "6310c02a2c4c2113618189bbcf13aa906c48d5d22d5c9ca33b85e66c7a61d139"
+  }
+}

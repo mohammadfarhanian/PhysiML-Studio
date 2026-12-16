@@ -39,13 +39,8 @@ def sha256_bytes(content: bytes) -> str:
 
 
 def validate_digest(expected: str | None) -> str:
-    if (
-        not isinstance(expected, str)
-        or re.fullmatch(r"[0-9a-f]{64}", expected) is None
-    ):
-        raise ArtifactError(
-            "A trusted SHA-256 checksum is required"
-        )
+    if not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None:
+        raise ArtifactError("A trusted SHA-256 checksum is required")
 
     return expected
 
@@ -71,9 +66,7 @@ def read_manifest(path: Path) -> dict:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise ArtifactError(
-            "Trusted manifest is missing or invalid"
-        ) from exc
+        raise ArtifactError("Trusted manifest is missing or invalid") from exc
 
     if not isinstance(data, dict):
         raise ArtifactError("Invalid manifest object")
@@ -102,12 +95,8 @@ def run_hashes(root: Path) -> dict[str, str]:
     else:
         manifest = read_manifest(root / HISTORICAL_MANIFEST)
 
-        if manifest.get("experiment_id") != (
-            "physiml-uci-historical-2026-11-22"
-        ):
-            raise ArtifactError(
-                "Invalid historical experiment identity"
-            )
+        if manifest.get("experiment_id") != ("physiml-uci-historical-2026-11-22"):
+            raise ArtifactError("Invalid historical experiment identity")
 
         private = manifest.get("private_artifact_sha256")
         reports = manifest.get("historical_report_sha256")
@@ -117,16 +106,10 @@ def run_hashes(root: Path) -> dict[str, str]:
 
         available = {
             **private,
-            **{
-                f"reports/{name}": digest
-                for name, digest in reports.items()
-            },
+            **{f"reports/{name}": digest for name, digest in reports.items()},
         }
 
-        hashes = {
-            name: available.get(name)
-            for name in RUN_FILES
-        }
+        hashes = {name: available.get(name) for name in RUN_FILES}
 
     if not isinstance(hashes, dict):
         raise ArtifactError("Missing experiment checksum mapping")
@@ -134,10 +117,7 @@ def run_hashes(root: Path) -> dict[str, str]:
     if set(hashes) != set(RUN_FILES):
         raise ArtifactError("Incomplete experiment checksum mapping")
 
-    return {
-        name: validate_digest(digest)
-        for name, digest in hashes.items()
-    }
+    return {name: validate_digest(digest) for name, digest in hashes.items()}
 
 
 def expected_model_sha256(
@@ -151,9 +131,7 @@ def expected_model_sha256(
         return validate_digest(explicit)
 
     if path.resolve() != (root / MODEL_PATH).resolve():
-        raise ArtifactError(
-            "Custom model paths require a trusted checksum"
-        )
+        raise ArtifactError("Custom model paths require a trusted checksum")
 
     return run_hashes(root)[MODEL_PATH]
 
@@ -166,9 +144,7 @@ def verify_experiment_files(root: Path) -> str:
         try:
             read_verified_bytes(root / name, hashes[name])
         except ArtifactError as exc:
-            raise ArtifactError(
-                f"Experiment integrity failure: {name}"
-            ) from exc
+            raise ArtifactError(f"Experiment integrity failure: {name}") from exc
 
     return hashes[MODEL_PATH]
 
@@ -178,10 +154,7 @@ def record_training_manifest(
     metadata: dict,
 ) -> None:
     """Record provenance for a newly completed, owner-run training."""
-    hashes = {
-        name: sha256_bytes((root / name).read_bytes())
-        for name in RUN_FILES
-    }
+    hashes = {name: sha256_bytes((root / name).read_bytes()) for name in RUN_FILES}
 
     manifest = {
         "schema_version": 1,
@@ -204,8 +177,6 @@ def record_training_manifest(
     }
 
     # Never overwrite an existing experiment manifest.
-    with (root / RUN_MANIFEST).open(
-        "x", encoding="utf-8"
-    ) as stream:
+    with (root / RUN_MANIFEST).open("x", encoding="utf-8") as stream:
         json.dump(manifest, stream, indent=2, allow_nan=False)
         stream.write("\n")

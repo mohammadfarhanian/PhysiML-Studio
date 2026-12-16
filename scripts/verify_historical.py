@@ -9,29 +9,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-REPORT_NAMES = frozenset({
-    "acceptance.md",
-    "ablation.csv",
-    "applicability.json",
-    "data_audit.json",
-    "dev_metrics.json",
-    "feature_checks.json",
-    "feature_importance.csv",
-    "group_audit.json",
-    "holdout_metrics.json",
-    "http_live.json",
-    "http_smoke.json",
-    "interval_report.json",
-    "source_ledger.json",
-    "source_ledger.md",
-    "split_manifest.json",
-})
+REPORT_NAMES = frozenset(
+    {
+        "acceptance.md",
+        "ablation.csv",
+        "applicability.json",
+        "data_audit.json",
+        "dev_metrics.json",
+        "feature_checks.json",
+        "feature_importance.csv",
+        "group_audit.json",
+        "holdout_metrics.json",
+        "http_live.json",
+        "http_smoke.json",
+        "interval_report.json",
+        "source_ledger.json",
+        "source_ledger.md",
+        "split_manifest.json",
+    }
+)
 
-PRIVATE_ARTIFACTS = frozenset({
-    "data/raw/uci_concrete.zip",
-    "data/prepared.csv",
-    "models/strength.joblib",
-})
+PRIVATE_ARTIFACTS = frozenset(
+    {
+        "data/raw/uci_concrete.zip",
+        "data/prepared.csv",
+        "models/strength.joblib",
+    }
+)
 
 
 def verify_files(
@@ -76,9 +80,7 @@ def verify_historical(
     check_local: bool = False,
 ) -> None:
     evidence = root / "docs/evidence/historical"
-    manifest = json.loads(
-        (evidence / "manifest.json").read_text(encoding="utf-8")
-    )
+    manifest = json.loads((evidence / "manifest.json").read_text(encoding="utf-8"))
 
     if manifest["schema_version"] != 1:
         raise ValueError("Unsupported historical manifest schema")
@@ -86,9 +88,7 @@ def verify_historical(
     if manifest["experiment_id"] != "physiml-uci-historical-2026-11-22":
         raise ValueError("Unexpected historical experiment identity")
 
-    if manifest["audited_source_revision"] != (
-        "d541bc5c5a3cfff4089f66df6667a6a41434fce7"
-    ):
+    if manifest["audited_source_revision"] != ("d541bc5c5a3cfff4089f66df6667a6a41434fce7"):
         raise ValueError("Unexpected audited source revision")
 
     count = verify_files(

@@ -17,3 +17,6 @@ reports/*.log
 reports/acceptance.md
 data/prepared.csv
 reports/source_ledger.md
+
+# Candidate local runs require explicit evidence review before publication.
+docs/evidence/local-runs/

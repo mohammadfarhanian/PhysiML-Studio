@@ -1,0 +1,38 @@
+{
+  "transport": "Actual localhost TCP HTTP; isolated port",
+  "port": 38173,
+  "health_status": 200,
+  "valid_status": 200,
+  "invalid_binder_status": 422,
+  "health": {
+    "status": "ready",
+    "model_ready": true,
+    "version": "0.1.0"
+  },
+  "valid_response": {
+    "predicted_strength_mpa": 29.438,
+    "interval_lower_mpa": 17.514,
+    "interval_upper_mpa": 41.361,
+    "interval_nominal_level": 0.9,
+    "applicability": "in_range",
+    "outside_training_bounds": [],
+    "model_version": "0.1.0",
+    "disclaimer": "Research estimate only. Not a certified concrete mix design, structural-safety assessment, or substitute for laboratory testing."
+  },
+  "invalid_binder_response": {
+    "detail": [
+      {
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, Binder (cement + slag + fly ash) must be > 0 kg/m\u00b3",
+        "type": "value_error"
+      }
+    ]
+  },
+  "provenance": {
+    "model_sha256": "20e28552097c9e45c14c89089037a2e9ed7c6fbba52db39c5f3082af8d669b35",
+    "split_manifest_sha256": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+    "training_manifest_sha256": "6310c02a2c4c2113618189bbcf13aa906c48d5d22d5c9ca33b85e66c7a61d139"
+  }
+}

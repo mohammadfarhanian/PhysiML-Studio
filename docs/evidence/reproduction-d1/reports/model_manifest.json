@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "local_training_run",
+  "metadata": {
+    "chosen_model": "catboost",
+    "chosen_augmented": true,
+    "source_workbook_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+    "fit_groups": 256,
+    "calibration_groups": 86,
+    "calibration_method": "group maximum absolute residual; finite-sample 90% quantile",
+    "train_seed": 42,
+    "unit_spec": "kg/m^3, days -> MPa"
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0"
+  },
+  "files_sha256": {
+    "data/raw/uci_concrete.zip": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+    "data/prepared.csv": "6d6dcf88e1b997ba7f3cc47b0a0cbc25e4faa0241c8bab7d863742194ce00a53",
+    "reports/source_ledger.md": "fd51e1cdc85dc45d8229ed2e674c409a1872d6c9870f6fe5c8671511ddbdd502",
+    "reports/source_ledger.json": "cc3ce2e7d3899e06853adb2e7a90f528b1c9946fc12166db090f120f4e776260",
+    "reports/data_audit.json": "cc3ce2e7d3899e06853adb2e7a90f528b1c9946fc12166db090f120f4e776260",
+    "reports/group_audit.json": "01d56029df7312985139a5122a82a11f48fda47e9e18167bba59960ce26ed2ad",
+    "reports/split_manifest.json": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+    "reports/dev_metrics.json": "d5bd188e1ba866ae20f5199132a638d7807cbd7ab5d1b9548005765bcff50ea2",
+    "reports/ablation.csv": "364f72264bba6656de2fae4e8d5f120aea7ad281c180ac12810009571831a3a4",
+    "reports/interval_report.json": "1cf3492a518e53bc5427f3c8203c9a4fc38c9b2d57fd5c21182d7285043923fc",
+    "reports/applicability.json": "aa1c9453fedb0b981f818591bd4962dfa94eb7cec25683c5120b577aeb9a1d9d",
+    "reports/feature_importance.csv": "c759875eb5533989f6f5ddcd494c3f00de6c8558435ab400c6f72db9ae9be7d7",
+    "models/strength.joblib": "20e28552097c9e45c14c89089037a2e9ed7c6fbba52db39c5f3082af8d669b35"
+  }
+}

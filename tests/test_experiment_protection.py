@@ -3,12 +3,12 @@
 import sys
 
 import pytest
+from test_groups import synthetic
 
 from physiml.data import assert_split_disjoint, make_split
 from physiml.experiment import require_fresh_outputs
 from scripts import evaluate, prepare, train
 from scripts.snapshot_evidence import REQUIRED, snapshot
-from test_groups import synthetic
 
 
 @pytest.mark.parametrize(
@@ -30,9 +30,7 @@ def test_existing_experiment_refused(
 ):
     monkeypatch.chdir(tmp_path)
 
-    monkeypatch.setattr(
-        sys, "argv", ["evaluate.py", "--split", "holdout"]
-    )
+    monkeypatch.setattr(sys, "argv", ["evaluate.py", "--split", "holdout"])
 
     artifact = tmp_path / existing
     artifact.parent.mkdir(parents=True)
@@ -60,9 +58,7 @@ def test_force_holdout_overwrite_removed(tmp_path, monkeypatch):
 
 
 def test_fresh_output_paths_allowed(tmp_path):
-    require_fresh_outputs(
-        tmp_path, ("models/strength.joblib",)
-    )
+    require_fresh_outputs(tmp_path, ("models/strength.joblib",))
 
 
 def test_dangling_output_symlink_refused(tmp_path):
@@ -107,9 +103,7 @@ def test_snapshot_cannot_overwrite_existing_evidence(tmp_path):
     reports = tmp_path / "reports"
     reports.mkdir()
 
-    historical = (
-        tmp_path / "docs/evidence/historical"
-    )
+    historical = tmp_path / "docs/evidence/historical"
     historical.mkdir(parents=True)
 
     original = historical / "manifest.json"

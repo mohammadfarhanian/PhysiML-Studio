@@ -1,0 +1,44 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+  "doi": "10.24432/C5PK67",
+  "license_as_listed_by_uci": "CC BY 4.0",
+  "downloaded_at_utc": "2026-12-16T11:19:06.327561+00:00",
+  "archive_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+  "workbook_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+  "rows": 1030,
+  "columns": [
+    "cement_kg_m3",
+    "slag_kg_m3",
+    "fly_ash_kg_m3",
+    "water_kg_m3",
+    "superplasticizer_kg_m3",
+    "coarse_aggregate_kg_m3",
+    "fine_aggregate_kg_m3",
+    "age_days",
+    "strength_mpa"
+  ],
+  "units": {
+    "cement_kg_m3": "kg/m^3",
+    "slag_kg_m3": "kg/m^3",
+    "fly_ash_kg_m3": "kg/m^3",
+    "water_kg_m3": "kg/m^3",
+    "superplasticizer_kg_m3": "kg/m^3",
+    "coarse_aggregate_kg_m3": "kg/m^3",
+    "fine_aggregate_kg_m3": "kg/m^3",
+    "age_days": "days",
+    "strength_mpa": "MPa"
+  },
+  "missing_values": 0,
+  "identical_full_rows": 25,
+  "exact_formulation_groups": 428,
+  "repeated_formulation_groups": 182,
+  "rows_in_repeated_formulations": 784,
+  "age_range_days": [
+    1.0,
+    365.0
+  ],
+  "strength_range_mpa": [
+    2.331807832,
+    82.5992248
+  ]
+}

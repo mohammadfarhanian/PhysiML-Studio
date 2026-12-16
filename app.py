@@ -53,7 +53,7 @@ with st.form("mix"):
         "age_days",
     ]
     data = {}
-    for i, (name, key, default) in enumerate(zip(display, keys, defaults)):
+    for i, (name, key, default) in enumerate(zip(display, keys, defaults, strict=True)):
         data[key] = columns[i % 2].number_input(
             f"{name} ({'days' if key == 'age_days' else 'kg/m³'})",
             value=default,

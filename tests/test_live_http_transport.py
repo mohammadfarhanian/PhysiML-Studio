@@ -1,4 +1,5 @@
 """Regression tests: localhost HTTP errors must be informative, not JSONDecodeError."""
+
 from __future__ import annotations
 
 import http.server

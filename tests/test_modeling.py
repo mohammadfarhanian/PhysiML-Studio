@@ -1,9 +1,9 @@
 import numpy as np
+from test_groups import synthetic
 
 from physiml.data import formulation_keys
 from physiml.features import features
 from physiml.modeling import folds_for, regression_metrics
-from test_groups import synthetic
 
 
 def test_group_fold_disjointness():
@@ -15,10 +15,12 @@ def test_group_fold_disjointness():
 
 def test_ratio_features_keep_original_columns():
     frame = synthetic().head(2)
-    assert list(features(frame, augmented=True).columns[:8]) == list(features(frame, augmented=False).columns)
+    assert list(features(frame, augmented=True).columns[:8]) == list(
+        features(frame, augmented=False).columns
+    )
 
 
 def test_metrics_are_zero_for_perfect_fit():
-    vals = np.array([2., 5., 10.])
+    vals = np.array([2.0, 5.0, 10.0])
     metrics = regression_metrics(vals, vals)
     assert metrics["mae_mpa"] == metrics["rmse_mpa"] == 0
