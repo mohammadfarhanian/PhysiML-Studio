@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "report": "holdout_metrics.json",
+  "report_sha256": "61245c997ded84664f8f24bc56c6c51bb0a01eecbdc2b40c036ff9c627c07f0a",
+  "provenance": {
+    "model_sha256": "20e28552097c9e45c14c89089037a2e9ed7c6fbba52db39c5f3082af8d669b35",
+    "split_manifest_sha256": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+    "training_manifest_sha256": "6310c02a2c4c2113618189bbcf13aa906c48d5d22d5c9ca33b85e66c7a61d139"
+  }
+}

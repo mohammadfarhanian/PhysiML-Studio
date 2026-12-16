@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "experiment_id": "physiml-uci-historical-2026-11-22",
+  "source_workbook_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+  "model_sha256": "cf3220d869d7e19fb2e02daa8c37b09b0ff51f259b3ce5b426aecc877ab2a408",
+  "split_manifest_sha256": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+  "report_sha256": {
+    "acceptance.md": "f7b32e9410812f0144f99c13b1a3e6990e3c22dea5e472585e60b0b5e8df4acb",
+    "ablation.csv": "364f72264bba6656de2fae4e8d5f120aea7ad281c180ac12810009571831a3a4",
+    "applicability.json": "aa1c9453fedb0b981f818591bd4962dfa94eb7cec25683c5120b577aeb9a1d9d",
+    "data_audit.json": "96b884da6eaac681b59dc64552108df1f004563055f6390eb5e8c87e292d4759",
+    "dev_metrics.json": "4232cca034fe03e728022b9865defb8c494e20c4a8fd5a0e038e506356b0befb",
+    "feature_checks.json": "d3b77e563fe93249ead961e286b7e434c3c91f824dc24476193f39618fb438fa",
+    "feature_importance.csv": "c759875eb5533989f6f5ddcd494c3f00de6c8558435ab400c6f72db9ae9be7d7",
+    "group_audit.json": "01d56029df7312985139a5122a82a11f48fda47e9e18167bba59960ce26ed2ad",
+    "holdout_metrics.json": "e0503c7ea2a028aee76b5d4fbf1fbef143bdfb06031c2078030bc98500161352",
+    "http_live.json": "6bebb98c65dccb1ff5668c4c2b1d9f8b150f7fa4c5cd737ccd639cb0eccac5d3",
+    "http_smoke.json": "676d21ddeea56cf3de3dc02c3730068c493eefc2c9c839449cf72047cdd19632",
+    "interval_report.json": "1cf3492a518e53bc5427f3c8203c9a4fc38c9b2d57fd5c21182d7285043923fc",
+    "source_ledger.json": "96b884da6eaac681b59dc64552108df1f004563055f6390eb5e8c87e292d4759",
+    "source_ledger.md": "153b6611c6abb755173a3128b2415f40aea6dd723e2f212c397780a7b29cea1f",
+    "split_manifest.json": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4"
+  },
+  "generator": "scripts/generate_figures.py",
+  "generator_sha256": "4e013c0d85c0471cca75cd257b1daecf7e49554ca694118eb9f0e1e3ee90ba53",
+  "base_revision": "ec6c930b7d9e7080c3f4d4065b33a683fc66e343",
+  "runtime": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "method": "Read-only predictions from checksum-verified original model; development plots from original reports; no fitting",
+  "files_sha256": {
+    "01_observed_predicted.png": "2675ee60086398bd995e5e7c2a5daa93a584c6c467ae93466da33fe298b8ab16",
+    "02_residuals.png": "21ac19247a482480655865d4a261e6d33d48e9d0299ac65a2b28a60497151825",
+    "03_grouped_development.png": "98cb6538968d40472d2dc78180de862f647437aa40b2065752faefc607f3cc1f",
+    "04_prediction_intervals.png": "a57ab71b447c12570dfc78d24af88041e2dbb6b7f12ad9162b6ca8150624302a",
+    "05_feature_importance.png": "8a0eecaeca4aea6b9356a4815ac7e47a4b1a9bf384e6db9e9e3e1e77c07ce10c",
+    "diagnostics.json": "2b3feaca8f536e62d17adadda768e0aa122fcdfbb17cf1e47294e4ca86f751b2"
+  }
+}

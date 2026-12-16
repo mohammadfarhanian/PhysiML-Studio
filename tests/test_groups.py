@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
+from test_features import VALID
 
 from physiml.data import assert_split_disjoint, formulation_keys, make_split
-from test_features import VALID
 
 
 def synthetic():

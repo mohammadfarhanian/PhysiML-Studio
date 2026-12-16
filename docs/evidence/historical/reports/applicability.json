@@ -1,0 +1,51 @@
+{
+  "policy": "Warning when any input or computed ratio is outside fit-only min/max; invalid inputs refused",
+  "training_only_bounds": {
+    "cement_kg_m3": [
+      132.0,
+      540.0
+    ],
+    "slag_kg_m3": [
+      0.0,
+      305.3
+    ],
+    "fly_ash_kg_m3": [
+      0.0,
+      195.0
+    ],
+    "water_kg_m3": [
+      121.75,
+      247.0
+    ],
+    "superplasticizer_kg_m3": [
+      0.0,
+      32.2
+    ],
+    "coarse_aggregate_kg_m3": [
+      801.0,
+      1125.0
+    ],
+    "fine_aggregate_kg_m3": [
+      594.0,
+      945.0
+    ],
+    "age_days": [
+      1.0,
+      365.0
+    ],
+    "binder_kg_m3": [
+      200.0,
+      616.0
+    ],
+    "water_binder_ratio": [
+      0.23507335380416242,
+      0.9
+    ],
+    "aggregate_binder_ratio": [
+      2.585714285714286,
+      9.85
+    ]
+  },
+  "calibration_warning_fraction": 0.08677685950413223,
+  "not_a_structural_safety_rule": true
+}

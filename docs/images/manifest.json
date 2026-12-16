@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "capture_date": "2026-12-16",
+  "source": "Owner-supplied screenshots of running local Streamlit app; original PNG bytes, renamed only",
+  "historical_model_sha256": "cf3220d869d7e19fb2e02daa8c37b09b0ff51f259b3ce5b426aecc877ab2a408",
+  "capture_revision": "Exact capture commit not recorded; after E1 and model-version caption update",
+  "files_sha256": {
+    "01_valid_prediction.png": "138a020fce1dcaa06e5299d1b136a7791c5a60bfecea1c0613141ea2c73cd332",
+    "02_applicability_warning.png": "b38529dc8d0f6be5911ea13265f3954daf243d75355a8037d7612a8f13280f12",
+    "03_model_comparison.png": "b21a08358266b38a568c9dfc6d684512b531c57333e3c3581360165bf0f18895"
+  }
+}

@@ -2,24 +2,49 @@ name: PhysiML unit and protocol CI
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.4'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13.16'
       - name: Verify committed dependency lockfile
         run: uv lock --check
       - name: Install from committed lockfile
-        run: uv sync --locked
-      - name: Verify unit, group protocol, API, and offline Streamlit tests
-        run: uv run pytest -q
-      - name: Verify hand-calculated physical ratio checks
-        run: uv run python scripts/feature_check.py
-      - name: Ruff critical issues
-        run: uv run ruff check --select E4,E7,E9,F src scripts tests app.py
-# This CI tests fixture/protocol integrity, not measured UCI model quality.
-# Genuine source download, evaluation and UI checks are manual release gates.
+        run: uv sync --locked --python 3.13.16
+      - name: Record actual runtime
+        run: |
+          git rev-parse HEAD
+          uv --version
+          uv run --locked python --version
+      - name: Ruff lint and formatting
+        run: |
+          uv run --locked ruff check src scripts tests app.py
+          uv run --locked ruff format --check src scripts tests app.py
+          bash -n scripts/verify_http.sh
+      - name: Unit, protocol, API and Streamlit tests
+        run: uv run --locked python -m pytest -q
+      - name: Verify hand-calculated feature checks
+        run: uv run --locked python scripts/feature_check.py
+      - name: Verify committed historical and reproduction evidence
+        run: |
+          uv run --locked python scripts/verify_historical.py
+          uv run --locked python scripts/verify_reproduction.py
+          uv run --locked python -m scripts.generate_figures --verify-only
+          uv run --locked python scripts/verify_demo_assets.py
+          git diff eb2abf3 --exit-code -- docs/evidence/historical/
+      - name: Confirm checks leave tracked source unchanged
+        run: |
+          git diff HEAD --exit-code
+          test -z "$(git status --porcelain)"
+# Offline fixture and evidence checks only. Full UCI training, real-model
+# replay, local TCP smoke and visual inspection remain separate release gates.

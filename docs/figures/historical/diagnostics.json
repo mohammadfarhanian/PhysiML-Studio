@@ -1,0 +1,65 @@
+{
+  "scope": "Descriptive replay of already-viewed historical holdout; no fitting or tuning",
+  "signed_error_definition": "prediction minus observation (positive = overprediction)",
+  "overall": {
+    "rows": 183,
+    "mean_signed_error_mpa": 0.4046578581430252,
+    "mae_mpa": 4.1264205247308565
+  },
+  "age_bins_days": {
+    "1_to_7": {
+      "rows": 47,
+      "mean_signed_error_mpa": 1.109004586783703,
+      "mae_mpa": 2.9417227117945117
+    },
+    "over_7_to_28": {
+      "rows": 90,
+      "mean_signed_error_mpa": 0.06235435603862314,
+      "mae_mpa": 4.559134726768942
+    },
+    "over_28": {
+      "rows": 46,
+      "mean_signed_error_mpa": 0.35472348734485865,
+      "mae_mpa": 4.490257894830433
+    }
+  },
+  "observed_strength_bins_mpa": {
+    "below_20": {
+      "rows": 38,
+      "mean_signed_error_mpa": 2.22354860321517,
+      "mae_mpa": 2.8717160586727846
+    },
+    "20_to_below_40": {
+      "rows": 81,
+      "mean_signed_error_mpa": 0.8716599766945795,
+      "mae_mpa": 3.2217574697592695
+    },
+    "40_and_above": {
+      "rows": 64,
+      "mean_signed_error_mpa": -1.266358078035372,
+      "mae_mpa": 6.016365480401252
+    }
+  },
+  "mean_baseline_cv_mae_mpa": 14.09612855842882,
+  "selected_cv_mae_mpa": 4.3447394043736765,
+  "selected_beats_mean": true,
+  "holdout": {
+    "mae_mpa": 4.1264205247308565,
+    "rmse_mpa": 5.586774871107633,
+    "r2": 0.8725184586197208,
+    "interval": {
+      "row_coverage": 0.9562841530054644,
+      "group_all_ages_coverage": 0.9186046511627907,
+      "mean_interval_width_mpa": 23.8466203538375,
+      "rows": 183,
+      "groups": 86
+    },
+    "applicability_warning_fraction": 0.12568306010928962,
+    "test_rows": 183,
+    "test_groups": 86,
+    "fit_groups": 256,
+    "calibration_groups": 86
+  },
+  "uncovered_rows": 8,
+  "interval_order": "All holdout rows sorted by predicted strength, stable sort ties in frozen split order"
+}

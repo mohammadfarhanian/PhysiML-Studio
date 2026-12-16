@@ -1,8 +1,8 @@
 # Working rules for PhysiML Studio
 
-- No row-random benchmark substituted for the exact formulation-group holdout.
-- Do not claim real data has run until source hashes and held-out metrics exist.
-- Never tune from holdout or calibration labels.
-- One predictor class, pure features, one HTTP endpoint; no architecture expansion.
-- Re-run fixture tests after changes; preserve adverse/negative scientific results.
-- Do not suggest that strength predictions are suitable for structural certification.
+- Preserve the exact formulation-group split and historical evidence. Never tune from holdout or calibration labels, substitute a random-row primary benchmark, or silently overwrite reports.
+- Keep one shared predictor and inference contract; maintain research-only scope and actual measured evidence. Negative results must be retained.
+- Verify trusted model bytes before deserialization. Never load arbitrary Joblib artifacts.
+- Use the committed lockfile, Ruff and regression suite; keep raw data, binaries and temporary reports out of Git.
+- Follow [methodology](docs/methodology.md) and [model card](docs/model_card.md). No structural certification, physics-simulator or generalization guarantees.
+- Do not change visibility or source-code licensing without owner approval.

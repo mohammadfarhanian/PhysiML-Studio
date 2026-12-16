@@ -1,0 +1,47 @@
+{
+  "request_fixture": {
+    "cement_kg_m3": 320.0,
+    "slag_kg_m3": 0.0,
+    "fly_ash_kg_m3": 0.0,
+    "water_kg_m3": 180.0,
+    "superplasticizer_kg_m3": 4.0,
+    "coarse_aggregate_kg_m3": 1040.0,
+    "fine_aggregate_kg_m3": 780.0,
+    "age_days": 28.0
+  },
+  "health_status": 200,
+  "health": {
+    "status": "ready",
+    "model_ready": true,
+    "version": "0.1.0"
+  },
+  "valid_status": 200,
+  "valid_response": {
+    "predicted_strength_mpa": 29.438,
+    "interval_lower_mpa": 17.514,
+    "interval_upper_mpa": 41.361,
+    "interval_nominal_level": 0.9,
+    "applicability": "in_range",
+    "outside_training_bounds": [],
+    "model_version": "0.1.0",
+    "disclaimer": "Research estimate only. Not a certified concrete mix design, structural-safety assessment, or substitute for laboratory testing."
+  },
+  "binder_zero_status": 422,
+  "binder_zero_response": {
+    "detail": [
+      {
+        "loc": [
+          "body"
+        ],
+        "msg": "Value error, Binder (cement + slag + fly ash) must be > 0 kg/m\u00b3",
+        "type": "value_error"
+      }
+    ]
+  },
+  "transport": "FastAPI TestClient ASGI HTTP; no actual listening TCP socket",
+  "provenance": {
+    "model_sha256": "20e28552097c9e45c14c89089037a2e9ed7c6fbba52db39c5f3082af8d669b35",
+    "split_manifest_sha256": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+    "training_manifest_sha256": "6310c02a2c4c2113618189bbcf13aa906c48d5d22d5c9ca33b85e66c7a61d139"
+  }
+}

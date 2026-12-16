@@ -1,0 +1,55 @@
+{
+  "provenance": {
+    "model_sha256": "20e28552097c9e45c14c89089037a2e9ed7c6fbba52db39c5f3082af8d669b35",
+    "split_manifest_sha256": "96a655c0f1eef4eb692e2d63276549d76c394649ceaf72bd071c1e74c864f1d4",
+    "training_manifest_sha256": "6310c02a2c4c2113618189bbcf13aa906c48d5d22d5c9ca33b85e66c7a61d139"
+  },
+  "protocol": "Frozen exact formulation-group holdout, no holdout selection/tuning",
+  "source_workbook_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+  "selected_model": "catboost",
+  "selected_augmented": true,
+  "group_holdout": {
+    "mae_mpa": 4.1264205247308565,
+    "rmse_mpa": 5.586774871107633,
+    "r2": 0.8725184586197208,
+    "interval": {
+      "row_coverage": 0.9562841530054644,
+      "group_all_ages_coverage": 0.9186046511627907,
+      "mean_interval_width_mpa": 23.8466203538375,
+      "rows": 183,
+      "groups": 86
+    },
+    "applicability_warning_fraction": 0.12568306010928962,
+    "test_rows": 183,
+    "test_groups": 86,
+    "fit_groups": 256,
+    "calibration_groups": 86
+  },
+  "selected_family_holdout_ablation": {
+    "raw": {
+      "mae_mpa": 4.827419560518895,
+      "rmse_mpa": 6.316547604256078,
+      "r2": 0.8370386886318408
+    },
+    "augmented": {
+      "mae_mpa": 4.1264205247308565,
+      "rmse_mpa": 5.586774871107633,
+      "r2": 0.8725184586197208
+    }
+  },
+  "random_reference": {
+    "mae_mpa": 3.150679467134743,
+    "rmse_mpa": 4.379435738758034,
+    "r2": 0.9267847052805729,
+    "rows_test": 183,
+    "overlapping_exact_formulation_groups": 99,
+    "note": "Separate random-row reference trained after model selection, not used for selection; not proof of overall group generalization difference from one split."
+  },
+  "limitations": [
+    "Observational 1030-row concrete dataset; formulations outside it may fail",
+    "Exact grouping not equivalent to known production batch identity",
+    "Group-maximum residual interval requires comparable, exchangeable groups",
+    "Training-range flags are descriptive and not a safety standard",
+    "Never use predictions for structural certification or mix approval"
+  ]
+}

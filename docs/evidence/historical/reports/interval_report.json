@@ -1,0 +1,15 @@
+{
+  "alpha": 0.1,
+  "nominal_level": 0.9,
+  "calibration_method": "group maximum absolute residual; finite-sample 90% quantile",
+  "quantile_mpa": 11.92331017691875,
+  "calibration_groups": 86,
+  "calibration_apparent_coverage_not_an_independent_evaluation": {
+    "row_coverage": 0.9462809917355371,
+    "group_all_ages_coverage": 0.9186046511627907,
+    "mean_interval_width_mpa": 23.8466203538375,
+    "rows": 242,
+    "groups": 86
+  },
+  "limitation": "Requires exchangeable formulation groups; not guaranteed under mixture or age shift."
+}
