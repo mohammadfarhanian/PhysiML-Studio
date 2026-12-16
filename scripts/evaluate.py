@@ -15,14 +15,18 @@ from physiml.predictor import StrengthPredictor
 from physiml.uncertainty import applicability, interval_metrics
 
 
+from physiml.experiment import (
+    EVALUATION_OUTPUTS,
+    require_fresh_outputs,
+)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["holdout"], required=True)
-    parser.add_argument("--force", action="store_true", help="Explicitly replace previously opened holdout report")
-    args = parser.parse_args()
+    parser.parse_args()
     output = Path("reports/holdout_metrics.json")
-    if output.exists() and not args.force:
-        raise SystemExit("Holdout already evaluated. Do not reuse it for tuning. Use --force only with documented justification.")
+    require_fresh_outputs(Path.cwd(), EVALUATION_OUTPUTS)
     source = load_prepared()
     manifest = json.loads(Path("reports/split_manifest.json").read_text())
     parts = manifest["indices"]
@@ -90,4 +94,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except FileExistsError as exc:
+        raise SystemExit(str(exc)) from exc

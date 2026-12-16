@@ -102,9 +102,14 @@ def make_split(frame: pd.DataFrame, seed: int = SEED) -> dict[str, list[int]]:
 def assert_split_disjoint(frame: pd.DataFrame, split: dict[str, list[int]]) -> None:
     keys = formulation_keys(frame)
     expected = {"fit", "calibration", "holdout"}
-    if set(split) != expected:
+    if not isinstance(split, dict) or set(split) != expected:
         raise ValueError("Split must contain fit, calibration, holdout")
-    indices = [int(v) for part in split.values() for v in part]
+    for name, part in split.items():
+        if not isinstance(part, list) or not part:
+            raise ValueError(f"Invalid or empty split partition: {name}")
+        if any(type(v) is not int for v in part):
+            raise ValueError(f"Non-integer split index: {name}")
+    indices = [v for part in split.values() for v in part]
     if sorted(indices) != list(range(len(frame))):
         raise ValueError("Split indices must partition the full source without duplication")
     subsets = {name: set(keys.iloc[positions]) for name, positions in split.items()}
@@ -151,12 +156,14 @@ def load_prepared(path: Path = Path("data/prepared.csv")) -> pd.DataFrame:
     if not manifest_path.exists():
         raise FileNotFoundError("Frozen split manifest missing; run scripts/prepare.py")
     manifest = json.loads(manifest_path.read_text())
-    if sha256(path.read_bytes()) != manifest["prepared_csv_sha256"]:
-        raise ValueError("Prepared CSV differs from frozen source data; run prepare.py to re-freeze")
-    df = pd.read_csv(path, float_precision="round_trip")
+    prepared_bytes = path.read_bytes()
+    if sha256(prepared_bytes) != manifest["prepared_csv_sha256"]:
+        raise ValueError("Prepared CSV differs from frozen source data; restore the matching experiment artifacts")
+    df = pd.read_csv(io.BytesIO(prepared_bytes), float_precision="round_trip")
     if list(df.columns) != [*RAW_COLUMNS, TARGET]:
         raise ValueError("Prepared table schema changed")
     validate_inputs(df)
-    if not np.isfinite(df[TARGET].to_numpy(dtype=float)).all():
+    target = df[TARGET].to_numpy(dtype=float)
+    if not np.isfinite(target).all() or (target <= 0).any():
         raise InputError("Invalid target")
     return df

@@ -6,8 +6,23 @@ from physiml.data import (SEED, assert_split_disjoint, download_source, formulat
                           make_split, read_source, source_audit, store_json)
 
 
+from physiml.experiment import (
+    EVALUATION_OUTPUTS,
+    PREPARATION_OUTPUTS,
+    SERVING_OUTPUTS,
+    TRAINING_OUTPUTS,
+    require_fresh_outputs,
+)
+
+
 def main() -> None:
     root = Path.cwd()
+    require_fresh_outputs(
+        root,
+        PREPARATION_OUTPUTS + TRAINING_OUTPUTS
+        + EVALUATION_OUTPUTS + SERVING_OUTPUTS,
+    )
+    (root / "reports").mkdir(exist_ok=True)
     archive = download_source(root / "data/raw/uci_concrete.zip")
     frame, workbook = read_source(archive)
     audit = source_audit(frame, workbook, archive)
@@ -59,4 +74,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except FileExistsError as exc:
+        raise SystemExit(str(exc)) from exc

@@ -13,11 +13,20 @@ from physiml.modeling import compare_models, estimator, folds_for
 from physiml.uncertainty import applicability, group_max_quantile, interval_metrics, train_bounds
 
 
+from physiml.experiment import (
+    EVALUATION_OUTPUTS,
+    SERVING_OUTPUTS,
+    TRAINING_OUTPUTS,
+    require_fresh_outputs,
+)
+
+
 def main() -> None:
     root = Path.cwd()
-    if (root / "reports/holdout_metrics.json").exists():
-        raise SystemExit("Frozen holdout was already opened; training again would compromise "
-                         "the original test claim. Archive evidence and document any new protocol first.")
+    require_fresh_outputs(
+        root,
+        TRAINING_OUTPUTS + EVALUATION_OUTPUTS + SERVING_OUTPUTS,
+    )
     frame = load_prepared()
     manifest = json.loads((root / "reports/split_manifest.json").read_text())
     split = manifest["indices"]
@@ -95,4 +104,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except FileExistsError as exc:
+        raise SystemExit(str(exc)) from exc
