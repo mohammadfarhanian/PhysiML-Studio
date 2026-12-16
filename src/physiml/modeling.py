@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 import pandas as pd
 from catboost import CatBoostRegressor
@@ -93,4 +95,11 @@ def compare_models(frame: pd.DataFrame, y: np.ndarray, groups: pd.Series):
         results.append(summary)
     viable = [r for r in results if r["model"] != "mean"]
     best = min(viable, key=lambda r: (r["cv_mean_mae_mpa"], r["cv_mean_rmse_mpa"]))
+    baseline = next(r for r in results if r["model"] == "mean")
+    if best["cv_mean_mae_mpa"] > baseline["cv_mean_mae_mpa"]:
+        warnings.warn(
+            "Selected non-mean candidate has worse development MAE than the mean baseline; review before deployment.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return results, best
