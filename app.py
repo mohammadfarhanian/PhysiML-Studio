@@ -99,7 +99,9 @@ if submitted:
 
 st.divider()
 st.subheader("Model comparison and limitations")
-st.caption(f"Loaded artifact SHA-256: {checksum[:12]}…")
+st.caption(
+    f"Model version: {predictor.payload['version']} | Verified artifact SHA-256: {checksum[:12]}…"
+)
 try:
     table = development_table(Path.cwd(), checksum)
 except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):

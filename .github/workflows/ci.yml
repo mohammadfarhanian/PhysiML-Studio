@@ -39,6 +39,8 @@ jobs:
         run: |
           uv run --locked python scripts/verify_historical.py
           uv run --locked python scripts/verify_reproduction.py
+          uv run --locked python -m scripts.generate_figures --verify-only
+          uv run --locked python scripts/verify_demo_assets.py
           git diff eb2abf3 --exit-code -- docs/evidence/historical/
       - name: Confirm checks leave tracked source unchanged
         run: |
