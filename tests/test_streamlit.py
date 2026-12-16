@@ -75,3 +75,16 @@ def test_dashboard_rejects_zero_binder(launch_app):
     app.form_submit_button[0].click().run()
     assert not app.exception
     assert any("Invalid mixture" in error.value for error in app.error)
+
+
+def test_unbound_reports_are_not_displayed(launch_app, tmp_path):
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "holdout_metrics.json").write_text('{"group_holdout":{"mae_mpa":999}}')
+    (reports / "ablation.csv").write_text("model,metric\nother,999\n")
+    app = launch_app()
+    app.form_submit_button[0].click().run()
+    assert not app.exception
+    assert len(app.metric) > 0
+    assert not app.dataframe
+    assert any("Holdout results unavailable" in item.value for item in app.warning)

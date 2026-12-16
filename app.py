@@ -3,12 +3,12 @@
 import os
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
 from physiml.artifacts import expected_model_sha256
 from physiml.features import InputError
 from physiml.predictor import RESEARCH_ONLY, PredictionError, StrengthPredictor
+from physiml.reporting import development_table, holdout_summary
 
 st.set_page_config(page_title="PhysiML Studio", page_icon="🧱", layout="wide")
 st.title("PhysiML Studio — concrete strength explorer")
@@ -99,19 +99,22 @@ if submitted:
 
 st.divider()
 st.subheader("Model comparison and limitations")
-report = Path("reports/ablation.csv")
-if report.exists():
+st.caption(f"Loaded artifact SHA-256: {checksum[:12]}…")
+try:
+    table = development_table(Path.cwd(), checksum)
+except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+    st.warning("Development comparison unavailable: no verified matching report.")
+else:
     st.caption(
         "GroupKFold development MAE; negative augmented-minus-raw delta means improvement. These are NOT holdout metrics."
     )
-    st.dataframe(pd.read_csv(report), hide_index=True)
-else:
-    st.caption("Development comparison not available until local training.")
+    st.dataframe(table, hide_index=True)
 
-holdout = Path("reports/holdout_metrics.json")
-if holdout.exists():
-    result = __import__("json").loads(holdout.read_text())
-    metric = result["group_holdout"]
+try:
+    metric = holdout_summary(Path.cwd(), checksum, predictor.payload)
+except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+    st.warning("Holdout results unavailable: no verified matching report.")
+else:
     st.write(
         f"Frozen group holdout: MAE {metric['mae_mpa']:.2f} MPa, RMSE {metric['rmse_mpa']:.2f} MPa; "
         f"{metric['test_groups']} unseen formulation groups."
@@ -120,8 +123,6 @@ if holdout.exists():
         f"Observed row interval coverage: {metric['interval']['row_coverage']:.1%}; "
         f"group-all-ages coverage: {metric['interval']['group_all_ages_coverage']:.1%}."
     )
-else:
-    st.caption("Locked holdout has not yet been evaluated.")
 
 st.caption(
     "UCI: I.-C. Yeh, Concrete Compressive Strength, DOI: 10.24432/C5PK67 (CC BY 4.0). Correlated descriptors can distort feature attribution."
